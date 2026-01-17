@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProTask - Your Ultimate Productivity App</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Icons Library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- For Confetti Animation -->
+    <script src="https://cdn.jsdelivr.net/npm/confetti-js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navigation Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo">
+                    <i class="fas fa-tasks"></i>
+                    <h1>ProTask</h1>
+                </div>
+                <div class="user-greeting" id="userGreeting">
+                    Welcome, User! 👋
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="points-display">
+                    <i class="fas fa-star"></i>
+                    <span id="pointsDisplay">0</span> pts
+                </div>
+                <button class="settings-btn" id="settingsBtn" title="Settings">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Sidebar Navigation -->
+            <nav class="sidebar">
+                <div class="nav-section">
+                    <h3 class="nav-title">Views</h3>
+                    <ul class="nav-list">
+                        <li><a href="#" class="nav-item active" data-tab="dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+                        <li><a href="#" class="nav-item" data-tab="today"><i class="fas fa-calendar-day"></i> Today</a></li>
+                        <li><a href="#" class="nav-item" data-tab="upcoming"><i class="fas fa-calendar"></i> Upcoming</a></li>
+                        <li><a href="#" class="nav-item" data-tab="priority-matrix"><i class="fas fa-th"></i> Priority Matrix</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h3 class="nav-title">Categories</h3>
+                    <ul class="nav-list" id="categoriesList">
+                        <li><a href="#" class="nav-item" data-tab="study-list" data-category="Study List"><i class="fas fa-book"></i> Study List</a></li>
+                        <li><a href="#" class="nav-item" data-tab="shopping-list" data-category="Shopping List"><i class="fas fa-shopping-bag"></i> Shopping List</a></li>
+                        <li><a href="#" class="nav-item" data-tab="movie-list" data-category="Movie List"><i class="fas fa-film"></i> Movie List</a></li>
+                    </ul>
+                    <button class="add-category-btn" id="addCategoryBtn"><i class="fas fa-plus"></i> Add Category</button>
+                </div>
+
+                <div class="nav-section">
+                    <h3 class="nav-title">Features</h3>
+                    <ul class="nav-list">
+                        <li><a href="#" class="nav-item" data-tab="habit-tracker"><i class="fas fa-check-circle"></i> Habit Tracker</a></li>
+                        <li><a href="#" class="nav-item" data-tab="pomodoro"><i class="fas fa-hourglass-half"></i> Pomodoro Timer</a></li>
+                        <li><a href="#" class="nav-item" data-tab="journal"><i class="fas fa-book-open"></i> Journal</a></li>
+                        <li><a href="#" class="nav-item" data-tab="routine"><i class="fas fa-list"></i> Routine</a></li>
+                        <li><a href="#" class="nav-item" data-tab="reports"><i class="fas fa-chart-bar"></i> Reports</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main Content Panel -->
+            <div class="content-panel">
+                <!-- Dashboard Tab -->
+                <div class="tab-content active" id="dashboard">
+                    <div class="dashboard-grid">
+                        <div class="dashboard-section">
+                            <h2>📊 Dashboard Overview</h2>
+                            <div class="dashboard-stats">
+                                <div class="stat-card">
+                                    <div class="stat-label">Today's Tasks</div>
+                                    <div class="stat-value" id="todayTaskCount">0</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-label">Completed Today</div>
+                                    <div class="stat-value" id="completedTodayCount">0</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-label">Due Soon</div>
+                                    <div class="stat-value" id="dueSoonCount">0</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-label">Habit Streak</div>
+                                    <div class="stat-value" id="habitStreak">0</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-section">
+                            <h2>💡 Daily Motivation</h2>
+                            <div class="quote-card" id="quoteCard">
+                                <p class="quote-text" id="quoteText">"Focus on being productive instead of busy." - Tim Ferriss</p>
+                                <button class="new-quote-btn" id="newQuoteBtn"><i class="fas fa-refresh"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-section">
+                            <h2>⚡ Quick Actions</h2>
+                            <button class="quick-action-btn" id="quickAddTaskBtn"><i class="fas fa-plus"></i> Add Task</button>
+                            <button class="quick-action-btn" id="quickJournalBtn"><i class="fas fa-pen"></i> New Journal Entry</button>
+                            <button class="quick-action-btn" id="quickHabitBtn"><i class="fas fa-check"></i> Log Habit</button>
+                        </div>
+
+                        <div class="dashboard-section">
+                            <h2>📅 Upcoming Due Dates</h2>
+                            <div class="due-soon-list" id="dueSoonList">
+                                <p class="empty-state">No tasks due soon</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Today Tab -->
+                <div class="tab-content" id="today">
+                    <div class="view-header">
+                        <h2>📅 Today's Tasks</h2>
+                        <div class="view-date" id="todayDate"></div>
+                    </div>
+                    <div class="add-task-section">
+                        <input type="text" id="taskInput" placeholder="Add a new task..." class="task-input">
+                        <button id="addTaskBtn" class="btn-primary"><i class="fas fa-plus"></i> Add Task</button>
+                    </div>
+                    <div class="tasks-container" id="todayTasksList"></div>
+                </div>
+
+                <!-- Upcoming Tab -->
+                <div class="tab-content" id="upcoming">
+                    <div class="view-header">
+                        <h2>📆 Upcoming Tasks</h2>
+                    </div>
+                    <div class="tasks-container" id="upcomingTasksList"></div>
+                </div>
+
+                <!-- Category View -->
+                <div class="tab-content" id="study-list">
+                    <div class="category-view-header">
+                        <h2>📚 Study List</h2>
+                        <div class="category-actions">
+                            <button class="edit-category-btn" data-category="Study List"><i class="fas fa-edit"></i></button>
+                        </div>
+                    </div>
+                    <div class="add-task-section">
+                        <input type="text" class="task-input category-task-input" placeholder="Add a study task..." data-category="Study List">
+                        <button class="btn-primary add-category-task-btn" data-category="Study List"><i class="fas fa-plus"></i> Add</button>
+                    </div>
+                    <div class="tasks-container category-tasks-list" data-category="Study List"></div>
+                </div>
+
+                <!-- Shopping List Tab -->
+                <div class="tab-content" id="shopping-list">
+                    <div class="category-view-header">
+                        <h2>🛍️ Shopping List</h2>
+                        <div class="category-actions">
+                            <button class="edit-category-btn" data-category="Shopping List"><i class="fas fa-edit"></i></button>
+                        </div>
+                    </div>
+                    <div class="add-task-section">
+                        <input type="text" class="task-input category-task-input" placeholder="Add a shopping item..." data-category="Shopping List">
+                        <button class="btn-primary add-category-task-btn" data-category="Shopping List"><i class="fas fa-plus"></i> Add</button>
+                    </div>
+                    <div class="tasks-container category-tasks-list" data-category="Shopping List"></div>
+                </div>
+
+                <!-- Movie List Tab -->
+                <div class="tab-content" id="movie-list">
+                    <div class="category-view-header">
+                        <h2>🎬 Movie List</h2>
+                        <div class="category-actions">
+                            <button class="edit-category-btn" data-category="Movie List"><i class="fas fa-edit"></i></button>
+                        </div>
+                    </div>
+                    <div class="add-task-section">
+                        <input type="text" class="task-input category-task-input" placeholder="Add a movie..." data-category="Movie List">
+                        <button class="btn-primary add-category-task-btn" data-category="Movie List"><i class="fas fa-plus"></i> Add</button>
+                    </div>
+                    <div class="tasks-container category-tasks-list" data-category="Movie List"></div>
+                </div>
+
+                <!-- Priority Matrix Tab -->
+                <div class="tab-content" id="priority-matrix">
+                    <div class="view-header">
+                        <h2>⚡ Priority Matrix (Eisenhower)</h2>
+                    </div>
+                    <div class="priority-matrix">
+                        <div class="matrix-quadrant urgent-important">
+                            <h3>🔴 Urgent & Important</h3>
+                            <div class="matrix-tasks" data-quadrant="urgent-important"></div>
+                        </div>
+                        <div class="matrix-quadrant not-urgent-important">
+                            <h3>🟢 Not Urgent & Important</h3>
+                            <div class="matrix-tasks" data-quadrant="not-urgent-important"></div>
+                        </div>
+                        <div class="matrix-quadrant urgent-not-important">
+                            <h3>🟡 Urgent & Not Important</h3>
+                            <div class="matrix-tasks" data-quadrant="urgent-not-important"></div>
+                        </div>
+                        <div class="matrix-quadrant not-urgent-not-important">
+                            <h3>⚪ Not Urgent & Not Important</h3>
+                            <div class="matrix-tasks" data-quadrant="not-urgent-not-important"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Habit Tracker Tab -->
+                <div class="tab-content" id="habit-tracker">
+                    <div class="view-header">
+                        <h2>✨ Habit Tracker</h2>
+                    </div>
+                    <div class="add-task-section">
+                        <input type="text" id="habitInput" placeholder="Add a new habit..." class="task-input">
+                        <button id="addHabitBtn" class="btn-primary"><i class="fas fa-plus"></i> Add Habit</button>
+                    </div>
+                    <div class="habits-container" id="habitsList"></div>
+                </div>
+
+                <!-- Pomodoro Timer Tab -->
+                <div class="tab-content" id="pomodoro">
+                    <div class="view-header">
+                        <h2>⏱️ Pomodoro Timer</h2>
+                    </div>
+                    <div class="pomodoro-section">
+                        <div class="timer-display">
+                            <div class="timer-circle">
+                                <span class="timer-time" id="timerDisplay">25:00</span>
+                                <span class="timer-label" id="timerLabel">Work Session</span>
+                            </div>
+                        </div>
+                        <div class="timer-controls">
+                            <button id="timerStartBtn" class="btn-primary"><i class="fas fa-play"></i> Start</button>
+                            <button id="timerPauseBtn" class="btn-secondary"><i class="fas fa-pause"></i> Pause</button>
+                            <button id="timerResetBtn" class="btn-secondary"><i class="fas fa-redo"></i> Reset</button>
+                        </div>
+                        <div class="timer-settings">
+                            <label>Work Duration (min): <input type="number" id="workDuration" value="25" min="1"></label>
+                            <label>Break Duration (min): <input type="number" id="breakDuration" value="5" min="1"></label>
+                        </div>
+                        <div class="pomodoro-stats">
+                            <p>Sessions Completed Today: <span id="pomodoroCount">0</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Journal Tab -->
+                <div class="tab-content" id="journal">
+                    <div class="journal-container">
+                        <div class="journal-calendar-section">
+                            <h2>📅 Journal Calendar</h2>
+                            <div class="calendar-wrapper" id="calendarWrapper"></div>
+                        </div>
+                        <div class="journal-editor-section">
+                            <h2>📝 Journal Entry</h2>
+                            <div class="journal-entry-header">
+                                <input type="date" id="journalDate" class="journal-date-input">
+                                <div class="journal-entry-actions">
+                                    <button id="addImageBtn" class="btn-secondary"><i class="fas fa-image"></i> Add Image</button>
+                                    <button id="drawBtn" class="btn-secondary"><i class="fas fa-pen"></i> Draw</button>
+                                    <input type="file" id="imageInput" accept="image/*" style="display:none">
+                                </div>
+                            </div>
+                            <div id="journalImagePreview" class="journal-image-preview"></div>
+                            <textarea id="journalContent" class="journal-textarea" placeholder="Write your thoughts here..."></textarea>
+                            <div class="journal-font-selector">
+                                <label>Journal Style: 
+                                    <select id="journalFontStyle">
+                                        <option value="normal">Normal</option>
+                                        <option value="sketch">Sketch (Handwriting)</option>
+                                        <option value="elegant">Elegant</option>
+                                        <option value="monospace">Monospace</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <button id="saveJournalBtn" class="btn-primary"><i class="fas fa-save"></i> Save Entry</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Routine Tab -->
+                <div class="tab-content" id="routine">
+                    <div class="view-header">
+                        <h2>📋 Daily Routine</h2>
+                    </div>
+                    <div class="add-task-section">
+                        <input type="text" id="routineInput" placeholder="Add a routine task..." class="task-input">
+                        <button id="addRoutineBtn" class="btn-primary"><i class="fas fa-plus"></i> Add Routine</button>
+                    </div>
+                    <div class="routines-container" id="routinesList"></div>
+                </div>
+
+                <!-- Reports Tab -->
+                <div class="tab-content" id="reports">
+                    <div class="view-header">
+                        <h2>📊 Habit Reports & Analytics</h2>
+                    </div>
+                    <div class="reports-container">
+                        <div class="report-section">
+                            <h3>This Week's Completion</h3>
+                            <div class="week-chart" id="weekChart"></div>
+                        </div>
+                        <div class="report-section">
+                            <h3>Habit Streaks</h3>
+                            <div class="habits-streaks" id="habitStreaks"></div>
+                        </div>
+                        <div class="report-section">
+                            <h3>Points Summary</h3>
+                            <div class="points-summary" id="pointsSummary"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>⚙️ Settings</h2>
+                <button class="modal-close" id="closeSettingsBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-section">
+                    <h3>👤 Profile</h3>
+                    <label>Your Name:
+                        <input type="text" id="userNameInput" placeholder="Enter your name">
+                    </label>
+                    <p class="setting-hint">The app will address you by your name!</p>
+                </div>
+
+                <div class="settings-section">
+                    <h3>🔊 Sound Settings</h3>
+                    <label>
+                        <input type="checkbox" id="soundToggle" checked> Enable Sound Effects
+                    </label>
+                    <label>
+                        Volume: <input type="range" id="volumeSlider" min="0" max="100" value="70">
+                    </label>
+                </div>
+
+                <div class="settings-section">
+                    <h3>🎨 Design & Theme</h3>
+                    <label>Theme:
+                        <select id="themeSelector">
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                            <option value="auto">Auto</option>
+                        </select>
+                    </label>
+                    <label>Primary Color:
+                        <input type="color" id="primaryColorPicker" value="#6366f1">
+                    </label>
+                    <label>Accent Color:
+                        <input type="color" id="accentColorPicker" value="#ec4899">
+                    </label>
+                </div>
+
+                <div class="settings-section">
+                    <h3>📝 Journal Design</h3>
+                    <label>Default Journal Font:
+                        <select id="defaultJournalFont">
+                            <option value="normal">Normal</option>
+                            <option value="sketch">Sketch (Handwriting)</option>
+                            <option value="elegant">Elegant</option>
+                            <option value="monospace">Monospace</option>
+                        </select>
+                    </label>
+                    <label>Journal Background:
+                        <input type="color" id="journalBgColor" value="#ffffff">
+                    </label>
+                </div>
+
+                <div class="settings-section">
+                    <h3>⏰ Notifications</h3>
+                    <label>
+                        <input type="checkbox" id="notificationsToggle" checked> Enable Notifications
+                    </label>
+                    <label>
+                        <input type="checkbox" id="reminderToggle" checked> Remind me when due date is near
+                    </label>
+                    <label>Reminder Time (hours before due date):
+                        <input type="number" id="reminderTime" value="1" min="0.5" step="0.5">
+                    </label>
+                </div>
+
+                <div class="settings-section">
+                    <h3>💾 Data</h3>
+                    <button id="exportDataBtn" class="btn-secondary"><i class="fas fa-download"></i> Export Data</button>
+                    <button id="importDataBtn" class="btn-secondary"><i class="fas fa-upload"></i> Import Data</button>
+                    <button id="clearDataBtn" class="btn-danger"><i class="fas fa-trash"></i> Clear All Data</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="saveSettingsBtn" class="btn-primary">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Task Edit Modal -->
+    <div class="modal" id="taskEditModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Task</h2>
+                <button class="modal-close" id="closeTaskEditBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <label>Task Title:
+                    <input type="text" id="editTaskTitle" class="form-input">
+                </label>
+                <label>Description:
+                    <textarea id="editTaskDescription" class="form-textarea"></textarea>
+                </label>
+                <label>Due Date:
+                    <input type="date" id="editTaskDate" class="form-input">
+                </label>
+                <label>Priority:
+                    <select id="editTaskPriority" class="form-input">
+                        <option value="urgent-important">🔴 Urgent & Important</option>
+                        <option value="not-urgent-important">🟢 Not Urgent & Important</option>
+                        <option value="urgent-not-important">🟡 Urgent & Not Important</option>
+                        <option value="not-urgent-not-important">⚪ Not Urgent & Not Important</option>
+                    </select>
+                </label>
+                <label>Category:
+                    <select id="editTaskCategory" class="form-input"></select>
+                </label>
+                <label>Subtasks:
+                    <div id="editSubtasksList" class="subtasks-list"></div>
+                    <button type="button" id="addSubtaskBtn" class="btn-secondary"><i class="fas fa-plus"></i> Add Subtask</button>
+                </label>
+                <label>Notes:
+                    <textarea id="editTaskNotes" class="form-textarea" placeholder="Add notes..."></textarea>
+                </label>
+                <label>Attach Files:
+                    <input type="file" id="editTaskFiles" multiple>
+                    <div id="attachedFilesList" class="files-list"></div>
+                </label>
+            </div>
+            <div class="modal-footer">
+                <button id="saveTaskEditBtn" class="btn-primary">Save Changes</button>
+                <button id="deleteTaskBtn" class="btn-danger">Delete Task</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Category Modal -->
+    <div class="modal" id="addCategoryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Category</h2>
+                <button class="modal-close" id="closeAddCategoryBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <label>Category Name:
+                    <input type="text" id="newCategoryName" class="form-input" placeholder="Enter category name">
+                </label>
+                <label>Category Icon/Emoji:
+                    <input type="text" id="newCategoryIcon" class="form-input" placeholder="e.g., 📚 or emoji">
+                </label>
+            </div>
+            <div class="modal-footer">
+                <button id="saveNewCategoryBtn" class="btn-primary">Create Category</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Category Modal -->
+    <div class="modal" id="editCategoryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Category</h2>
+                <button class="modal-close" id="closeEditCategoryBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <label>Category Name:
+                    <input type="text" id="editCategoryName" class="form-input">
+                </label>
+                <label>Category Icon/Emoji:
+                    <input type="text" id="editCategoryIcon" class="form-input">
+                </label>
+            </div>
+            <div class="modal-footer">
+                <button id="updateCategoryBtn" class="btn-primary">Update Category</button>
+                <button id="deleteCategoryBtn" class="btn-danger">Delete Category</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Draw Modal -->
+    <div class="modal" id="drawModal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2>Draw in Journal</h2>
+                <button class="modal-close" id="closeDrawBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="drawing-tools">
+                    <button id="drawClearBtn" class="btn-secondary"><i class="fas fa-trash"></i> Clear</button>
+                    <label>Pen Color: <input type="color" id="penColor" value="#000000"></label>
+                    <label>Pen Size: <input type="range" id="penSize" min="1" max="20" value="3"></label>
+                </div>
+                <canvas id="drawingCanvas" width="800" height="600"></canvas>
+            </div>
+            <div class="modal-footer">
+                <button id="saveDraw btn" class="btn-primary">Save Drawing</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
